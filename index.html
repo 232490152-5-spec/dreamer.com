@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dreamer.com</title>
+</head>
+<body>
+<h1 style="text-align: center;">Dreamer.com</h1>
+<h4 style="text-align: center;">La inspiracion esta en lo publicas<h4>
+</body>
+</html>
+<style>
+    body {
+        background-image: url('https://i.pinimg.com/control1/1200x/df/d6/b0/dfd6b03dc016c22a0a20370e6783d4b2.jpg');
+        background-size: cover;       
+        background-position: center;  
+        background-repeat: no-repeat; 
+        background-attachment: fixed; 
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+     }
+     
+     h1 {
+         color: #000000;
+     }
+
+     h4 {
+         color: #000000;
+
+     }
+
+        color: #000000;
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .auth-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            color: #000000;
+        }
+
+        .auth-box input, .auth-box textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            color: #000000;
+        }
+
+        .btn {
+            background-color: #e60023; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #000000;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Estilo Menú Principal tipo Pinterest */
+        .pinterest-grid {
+            display: columns;
+            columns: 4 250px;
+            column-gap: 15px;
+            margin-top: 30px;
+        }
+
+        .pin-card {
+            background: white;
+            margin-bottom: 15px;
+            break-inside: avoid;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pin-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .pin-content {
+            padding: 12px;
+            color: #000000;
+        }
+
+        .pin-desc {
+            margin: 0 0 8px 0;
+            font-size: 15px;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .pin-author-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .pin-author {
+            margin: 0;
+            font-size: 13px;
+            color: #555555;
+            font-style: italic;
+        }
+
+        .follow-btn {
+            background: #e1e1e1;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #000000;
+        }
+        .follow-btn.following {
+            background: #333333;
+            color: #ffffff;
+        }
+
+        .pin-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .reactions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .like-btn, .dislike-btn, .edit-btn {
+            background: #f0f0f0;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #000000;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .like-btn.active { background: #d4edda; }
+        .dislike-btn.active { background: #f8d7da; }
+
+        .delete-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Sección de Comentarios */
+        .comments-section {
+            padding: 0 12px 12px 12px;
+            background: #fafafa;
+            font-size: 13px;
+        }
+
+        .comments-list {
+            max-height: 1200px;
+            margin-bottom: 8px;
+        }
+
+        .comment-item {
+            margin-bottom: 6px;
+            color: #000000;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .comment-user {
+            font-weight: bold;
+            color: #111111;
+            text-decoration: underline;
+        }
+
+        .comment-input-box {
+            display: flex;
+            gap: 5px;
+        }
+
+        .comment-input-box input {
+            flex: 1;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #000000;
+        }
+
+        .comment-input-box button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+       <div class="container">
+        
+        <div id="register-section" class="auth-box">
+            <h2 style="color: #000000;">Regístrate</h2>
+            <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+            <input type="password" id="reg-pass" placeholder="Contraseña inventada" required>
+            <input type="text" id="reg-nick" placeholder="Tu Apodo / Nickname" required>
+            <input type="text" id="reg-avatar" placeholder="URL de tu foto de perfil (Opcional)" value="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+            <br><br>
+            <button class="btn" onclick="registrarUsuario()">Crear Perfil</button>
+        </div>
+
+        <div id="main-menu" class="hidden">
+            <div class="nav-bar">
+                <div class="profile-info">
+                    <img id="user-avatar" class="profile-img" src="" alt="Avatar">
+                    <span id="user-name" style="font-weight: bold;"></span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn" onclick="toggleForm('upload-form')">➕ Añadir</button>
+                    <button class="btn" style="background:#007bff;" onclick="toggleForm('edit-profile-form')">⚙️ Perfil</button>
+                    <button class="btn" style="background:#555;" onclick="logout()">Salir</button>
+                </div>
+            </div>
+
+            <div id="edit-profile-form" class="auth-box hidden">
+                <h3 style="color: #000000;">Editar Mi Perfil</h3>
+                <input type="text" id="edit-nick" placeholder="Nuevo Apodo">
+                <input type="text" id="edit-avatar" placeholder="Nueva URL de foto de perfil">
+                <br><br>
+                <button class="btn" onclick="guardarPerfil()">Guardar Cambios</button>
+            </div>
+
+            <div id="upload-form" class="auth-box hidden">
+                <h3 style="color: #000000;">Crear Pin</h3>
+                <input type="text" id="pin-url" placeholder="URL de la imagen a publicar" required>
+                <textarea id="pin-desc" placeholder="Descripción de tu imagen" rows="3" required></textarea>
+                <br>
+                <button class="btn" onclick="publicarPin()">Publicar</button>
+            </div>
+
+            <div class="pinterest-grid" id="pinterest-grid"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const ADMIN_EMAIL = "admin@dreamer.com"; 
+        
+        let usuarioActual = JSON.parse(localStorage.getItem('usuarioActual')) || null;
+        let pines = JSON.parse(localStorage.getItem('pines')) || [];
+
+        window.onload = function() {
+            if(usuarioActual) {
+                mostrarInterfazMenu();
+            }
+            renderizarPines();
+        };
+
+        function registrarUsuario() {
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+            const nick = document.getElementById('reg-nick').value.trim();
+            const avatar = document.getElementById('reg-avatar').value;
+
+            if(!email || !pass || !nick) {
+                alert("Por favor llena todos los campos.");
+                return;
+            }
+
+            // Inicializamos la lista de seguidos para este nuevo usuario
+            usuarioActual = { email, nick, avatar, siguiendo: [] };
+            localStorage.setItem('usuarioActual', JSON.stringify(usuarioActual));
+
+            alert("📩 Mensaje enviado a tu dispositivo:\n\"Estas Dentro disfruta👌\"");
+            mostrarInterfazMenu();
+        }
+
+        function mostrarInterfazMenu() {
+            document.getElementById('register-section').classList.add('hidden');
+            document.getElementById('main-menu').classList.remove('hidden');
+            document.getElementById('user-avatar').src = usuarioActual.avatar;
+            document.getElementById('user-name').innerText = usuarioActual.nick;
+            
+            // Llenar campos de edición de perfil por defecto
+            document.getElementById('edit-nick').value = usuarioActual.nick;
+            document.getElementById('edit-avatar').value = usuarioActual.avatar;
+
+            if(!usuarioActual.siguiendo) {
+                usuarioActual.siguiendo = [];
+            }
+
+            if(usuarioActual.email === ADMIN_EMAIL) {
+                document.getElementById('user-name').innerText += " (Administrador)";
+            }
+            renderizarPines();
+        }
+
+        // Modificar para alternar entre formularios cómodamente
+        function toggleForm(idFormulario) {
+            const form = document.getElementById(idFormulario);
+            form.classList.toggle('hidden');
+        }
+
+        // Guardar cambios en el perfil del usuario
+        function guardarPerfil() {
+            const nuevoNick = document.getElementById('edit-nick').value.trim();
+            const nuevoAvatar = document.getElementById('edit-avatar').value.trim();
+
+            if(!nuevoNick || !nuevoAvatar) {
+                alert("Los campos no pueden estar vacíos.");
+                return;
+            }
+
+            const antiguoNick = usuarioActual.nick;
+            usuarioActual.nick = nuevoNick;
+            usuarioActual.avatar = nuevoAvatar;
+            localStorage.setItem('usuarioActual', JSON.stringify(usuarioActual));
+
+            // Actualizar también el nombre del autor en sus publicaciones existentes
+            pines = pines.map(pin => {
+                if(pin.autor === antiguoNick) {
+                    pin.autor = nuevoNick;
+                }
+                // Actualizar autor en los comentarios
+                if(pin.comentarios) {
+                    pin.comentarios = pin.comentarios.map(c => {
+                        if(c.usuario === antiguoNick) c.usuario = nuevoNick;
+                        return c;
+                    });
+                }
+                return pin;
+            });
+            localStorage.setItem('pines', JSON.stringify(pines));
+
+            alert("Perfil actualizado correctamente.");
+            toggleForm('edit-profile-form');
+            mostrarInterfazMenu();
+        }
+
+        function publicarPin() {
+            const url = document.getElementById('pin-url').value;
+            const desc = document.getElementById('pin-desc').value;
+
+            if(!url || !desc) {
+                alert("Pon un enlace de imagen y una descripción.");
+                return;
+            }
+
+            const nuevoPin = {
+                id: Date.now(),
+                url: url,
+                descripcion: desc,
+                autor: usuarioActual.nick,
+                likers: [],    
+                dislikers: [], 
+                comentarios: [] 
+            };
+
+            pines.push(nuevoPin);
+            localStorage.setItem('pines', JSON.stringify(pines));
+            
+            document.getElementById('pin-url').value = "";
+            document.getElementById('pin-desc').value = "";
+            toggleForm('upload-form');
+
+            renderizarPines();
+        }
+
+        function renderizarPines() {
+            const grid = document.getElementById('pinterest-grid');
+            grid.innerHTML = "";
+
+            pines.forEach(pin => {
+                const isAdmin = usuarioActual && usuarioActual.email === ADMIN_EMAIL;
+                const miNick = usuarioActual ? usuarioActual.nick : "";
+                
+                // Saber si soy dueño de esta publicación para poder editarla
+                const soyDueno = usuarioActual && (usuarioActual.nick === pin.autor);
+
+                const yaDioLike = pin.likers ? pin.likers.includes(miNick) : false;
+                const yaDioDislike = pin.dislikers ? pin.dislikers.includes(miNick) : false;
+                
+                // Saber si sigo al creador de este pin
+                const loSigo = usuarioActual && usuarioActual.siguiendo && usuarioActual.siguiendo.includes(pin.autor);
+
+                const numLikes = pin.likers ? pin.likers.length : 0;
+                const numDislikes = pin.dislikers ? pin.dislikers.length : 0;
+                const listaComentarios = pin.comentarios || [];
+
+                let comentariosHtml = '';
+                listaComentarios.forEach(c => {
+                    comentariosHtml += `
+                        <div class="comment-item">
+                            <span class="comment-user">${c.usuario}</span>: ${c.texto}
+                        </div>
+                    `;
+                });
+
+                // Condición para el botón de seguir (no te puedes seguir a ti mismo)
+                let botonSeguirHtml = '';
+                if(usuarioActual && pin.autor !== miNick) {
+                    botonSeguirHtml = `<button class="follow-btn ${loSigo ? 'following' : ''}" onclick="alternarSeguir('${pin.autor}')">${loSigo ? 'Siguiendo' : 'Seguir'}</button>`;
+                }
+
+                const pinHtml = `
+                    <div class="pin-card">
+                        <img src="${pin.url}" alt="Imagen" onerror="this.src='https://via.placeholder.com/250?text=Error+al+cargar'">
+                        <div class="pin-content">
+                            
+                            <p class="pin-desc" id="desc-text-${pin.id}">${pin.descripcion}</p>
+                            
+                            <div class="pin-author-row">
+                                <p class="pin-author">Por: ${pin.autor}</p>
+                                ${botonSeguirHtml}
+                            </div>
+                            
+                            <div class="pin-footer">
+                                <div class="reactions">
+                                    <button class="like-btn ${yaDioLike ? 'active' : ''}" onclick="reaccionar(${pin.id}, 'like')">❤️ <span>${numLikes}</span></button>
+                                    <button class="dislike-btn ${yaDioDislike ? 'active' : ''}" onclick="reaccionar(${pin.id}, 'dislike')">💔 <span>${numDislikes}</span></button>
+                                    
+                                    ${soyDueno ? `<button class="edit-btn" onclick="editarPin(${pin.id})">✏️</button>` : ''}
+                                </div>
+                                ${isAdmin ? `<button class="delete-btn" onclick="eliminarPin(${pin.id})">🗑️</button>` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="comments-section">
+                            <div class="comments-list">${comentariosHtml}</div>
+                            <div class="comment-input-box">
+                                <input type="text" id="input-comm-${pin.id}" placeholder="Escribe un comentario...">
+                                <button onclick="agregarComentario(${pin.id})">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += pinHtml;
+            });
+        }
+
+        // Función para Editar Publicación (Sólo dueños)
+        function editarPin(id) {
+            const nuevaDesc = prompt("Modifica la descripción de tu publicación:");
+            if(nuevaDesc === null) return; // Si cancela, no hace nada
+            
+            if(nuevaDesc.trim() === "") {
+                alert("La descripción no puede estar vacía.");
+                return;
+            }
+
+            pines = pines.map(pin => {
+                if(pin.id === id) {
+                    pin.descripcion = nuevaDesc.trim();
+                }
+                return pin;
+            });
+
+            localStorage.setItem('pines', JSON.stringify(pines));
+            renderizarPines();
+        }
+
+        // Función para Seguir / Dejar de seguir de forma personalizada
+        function alternarSeguir(nombreUsuario) {
+            if(!usuarioActual) return;
+
+            if(!usuarioActual.siguiendo) usuarioActual.siguiendo = [];
+
+            if(usuarioActual.siguiendo.includes(nombreUsuario)) {
+                // Si ya lo sigue, lo elimina de la lista
+                usuarioActual.siguiendo = usuarioActual.siguiendo.filter(u => u !== nombreUsuario);
+            } else {
+                // Si no lo sigue, lo añade
+                usuarioActual.siguiendo.push(nombreUsuario);
+            }
+
+            localStorage.setItem('usuarioActual', JSON.stringify(usuarioActual));
+            renderizarPines();
+        }
+
+        function reaccionar(id, tipo) {
+            if(!usuarioActual) {
+                alert("Debes registrarte para reaccionar.");
+                return;
+            }
+            const miNick = usuarioActual.nick;
+
+            pines = pines.map(pin => {
+                if(pin.id === id) {
+                    if(!pin.likers) pin.likers = [];
+                    if(!pin.dislikers) pin.dislikers = [];
+
+                    if(tipo === 'like') {
+                        if(pin.likers.includes(miNick)) {
+                            pin.likers = pin.likers.filter(u => u !== miNick);
+                        } else {
+                            pin.likers.push(miNick);
+                            pin.dislikers = pin.dislikers.filter(u => u !== miNick);
+                        }
+                    } else if(tipo === 'dislike') {
+                        if(pin.dislikers.includes(miNick)) {
+                            pin.dislikers = pin.dislikers.filter(u => u !== miNick);
+                        } else {
+                            pin.dislikers.push(miNick);
+                            pin.likers = pin.likers.filter(u => u !== miNick);
+                        }
+                    }
+                }
+                return pin;
+            });
+
+            localStorage.setItem('pines', JSON.stringify(pines));
+            renderizarPines();
+        }
+
+        function agregarComentario(id) {
+            if(!usuarioActual) {
+                alert("Debes registrarte para comentar.");
+                return;
+            }
+            const input = document.getElementById(`input-comm-${id}`);
+            const texto = input.value.trim();
+
+            if(!texto) return;
+
+            pines = pines.map(pin => {
+                if(pin.id === id) {
+                    if(!pin.comentarios) pin.comentarios = [];
+                    pin.comentarios.push({
+                        usuario: usuarioActual.nick,
+                        texto: texto
+                    });
+                }
+                return pin;
+            });
+
+            localStorage.setItem('pines', JSON.stringify(pines));
+            input.value = "";
+            renderizarPines();
+        }
+
+        function eliminarPin(id) {
+            if(confirm("¿Seguro que deseas eliminar esta publicación?")) {
+                pines = pines.filter(pin => pin.id !== id);
+                localStorage.setItem('pines', JSON.stringify(pines));
+                renderizarPines();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
